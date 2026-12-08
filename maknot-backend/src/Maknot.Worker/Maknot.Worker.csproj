@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk.Worker">
+
+  <PropertyGroup>
+    <UserSecretsId>dotnet-Maknot.Worker-1fe7976a-ad01-43f6-8fe0-35ecd22b30c6</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="9.0.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Maknot.Domain\Maknot.Domain.csproj" />
+    <ProjectReference Include="..\Maknot.Infrastructure\Maknot.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>
