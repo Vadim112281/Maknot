@@ -19,6 +19,7 @@ export const router = createBrowserRouter([
         path: '/specialist',
         element: <SpecialistLayout />,
         children: [
+          { index: true, element: <Navigate to="schedule" replace /> },
           { path: 'schedule', element: <SpecialistSchedulePage /> },
           { path: 'clients', element: <SpecialistClientsPage /> },
           { path: 'profile', element: <SpecialistProfilePage /> },
@@ -28,6 +29,7 @@ export const router = createBrowserRouter([
         path: '/client',
         element: <ClientLayout />,
         children: [
+          { index: true, element: <Navigate to="schedule" replace /> },
           { path: 'schedule', element: <ClientSchedulePage /> },
           { path: 'profile', element: <ClientProfilePage /> },
         ],
