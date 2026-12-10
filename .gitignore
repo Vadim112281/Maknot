@@ -3,3 +3,14 @@ readme_mvp_1_0.md
 
 # Cursor (rules, skills, local agent config)
 .cursor/
+
+# Local docs
+docs/
+
+# macOS
+.DS_Store
+
+# Claude Code (local agent config)
+.claude/
+CLAUDE.md
+.claudeignore

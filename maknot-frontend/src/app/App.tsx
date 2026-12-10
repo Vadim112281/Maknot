@@ -1,7 +1,7 @@
+import { RouterProvider } from 'react-router-dom'
+
+import { router } from '@/app/router/router'
+
 export function App() {
-  return (
-    <main>
-      <h1>MAKNOT</h1>
-    </main>
-  )
+  return <RouterProvider router={router} />
 }
