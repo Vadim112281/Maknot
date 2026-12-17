@@ -1,8 +1,9 @@
-import { AppLayout } from '@/shared/ui/AppLayout'
+import {APP_ROUTES} from '@/shared/config/routes'
+import {AppLayout} from '@/shared/ui/AppLayout'
 
 const navItems = [
-  { to: '/client/schedule', label: 'Розклад' },
-  { to: '/client/profile', label: 'Фахівець' },
+  {to: `${APP_ROUTES.CLIENT}/schedule`, label: 'Розклад'},
+  {to: `${APP_ROUTES.CLIENT}/profile`, label: 'Фахівець'},
 ]
 
 export function ClientLayout() {
