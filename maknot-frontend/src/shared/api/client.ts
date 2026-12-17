@@ -1,3 +1,7 @@
+import {AUTH_ENDPOINTS} from '@/shared/api/authEndpoints'
+import {HTTP_METHOD, type HttpMethod} from '@/shared/api/httpMethods'
+import {endSession, getSession, setSession, type Session} from '@/shared/auth/session'
+
 const API_PREFIX = '/api/v1'
 
 type ProblemDetails = {
@@ -18,21 +22,60 @@ export class ApiError extends Error {
 }
 
 type RequestOptions = {
-  method?: 'GET' | 'POST' | 'PUT' | 'DELETE'
+  method?: HttpMethod
   body?: unknown
   signal?: AbortSignal
+  /** false: no Bearer token and no refresh on 401. */
+  auth?: boolean
 }
 
-export async function apiRequest<T>(
+export const withSessionLock = <T>(task: () => Promise<T>) =>
+  navigator.locks.request('maknot.session', task)
+
+// A used refresh token is rejected, so only one tab may refresh at a time.
+const refreshSession = (rejectedToken: string) =>
+  withSessionLock(async () => {
+    const session = getSession();
+    // Already refreshed or logged out.
+    if (session?.accessToken !== rejectedToken) return
+
+    try {
+      setSession(
+        await apiRequest<Session>(AUTH_ENDPOINTS.REFRESH, {
+          method: HTTP_METHOD.POST,
+          body: {refreshToken: session.refreshToken},
+          auth: false,
+        }),
+      )
+    } catch (error) {
+      if (!(error instanceof ApiError && error.status === 401)) throw error
+      endSession()
+    }
+  })
+
+export const apiRequest = async <T>(
   path: string,
-  { method = 'GET', body, signal }: RequestOptions = {},
-): Promise<T> {
+  options: RequestOptions = {},
+  canRetry = true,
+): Promise<T> => {
+  const {method = HTTP_METHOD.GET, body, signal, auth = true} = options
+  const token = auth ? getSession()?.accessToken : undefined
+  const headers = new Headers()
+
+  if (body !== undefined) headers.set('Content-Type', 'application/json')
+  if (token) headers.set('Authorization', `Bearer ${token}`)
+
   const response = await fetch(`${API_PREFIX}${path}`, {
     method,
     signal,
-    headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
-    body: body === undefined ? undefined : JSON.stringify(body),
+    headers,
+    body: JSON.stringify(body),
   })
+
+  if (response.status === 401 && token && canRetry) {
+    await refreshSession(token)
+    return apiRequest<T>(path, options, false)
+  }
 
   if (!response.ok) {
     // Errors from a proxy or gateway may have no JSON body.

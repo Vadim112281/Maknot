@@ -1,40 +1,47 @@
-import { createBrowserRouter, Navigate } from 'react-router-dom'
+import {createBrowserRouter, Navigate} from 'react-router-dom'
 
-import { ClientLayout } from '@/app/layouts/client/ClientLayout'
-import { SpecialistLayout } from '@/app/layouts/specialist/SpecialistLayout'
-import { ErrorPage } from '@/pages/ErrorPage'
-import { ClientProfilePage } from '@/pages/client/ClientProfilePage'
-import { ClientSchedulePage } from '@/pages/client/ClientSchedulePage'
-import { NotFoundPage } from '@/pages/NotFoundPage'
-import { SpecialistClientsPage } from '@/pages/specialist/SpecialistClientsPage'
-import { SpecialistProfilePage } from '@/pages/specialist/SpecialistProfilePage'
-import { SpecialistSchedulePage } from '@/pages/specialist/SpecialistSchedulePage'
+import {guestOnly, specialistOnly} from '@/app/guards/guards'
+import {ClientLayout} from '@/app/layouts/client/ClientLayout'
+import {SpecialistLayout} from '@/app/layouts/specialist/SpecialistLayout'
+import {ErrorPage} from '@/pages/ErrorPage'
+import {LoginPage} from '@/pages/auth/LoginPage'
+import {RegisterPage} from '@/pages/auth/RegisterPage'
+import {ClientProfilePage} from '@/pages/client/ClientProfilePage'
+import {ClientSchedulePage} from '@/pages/client/ClientSchedulePage'
+import {NotFoundPage} from '@/pages/NotFoundPage'
+import {SpecialistClientsPage} from '@/pages/specialist/SpecialistClientsPage'
+import {SpecialistProfilePage} from '@/pages/specialist/SpecialistProfilePage'
+import {SpecialistSchedulePage} from '@/pages/specialist/SpecialistSchedulePage'
+import {APP_ROUTES} from '@/shared/config/routes'
 
 export const router = createBrowserRouter([
   {
     errorElement: <ErrorPage />,
     children: [
-      { path: '/', element: <Navigate to="/specialist/schedule" replace /> },
+      {path: '/', element: <Navigate to={`${APP_ROUTES.SPECIALIST}/schedule`} replace />},
       {
-        path: '/specialist',
+        path: APP_ROUTES.SPECIALIST,
+        loader: specialistOnly,
         element: <SpecialistLayout />,
         children: [
-          { index: true, element: <Navigate to="schedule" replace /> },
-          { path: 'schedule', element: <SpecialistSchedulePage /> },
-          { path: 'clients', element: <SpecialistClientsPage /> },
-          { path: 'profile', element: <SpecialistProfilePage /> },
+          {index: true, element: <Navigate to="schedule" replace />},
+          {path: 'schedule', element: <SpecialistSchedulePage />},
+          {path: 'clients', element: <SpecialistClientsPage />},
+          {path: 'profile', element: <SpecialistProfilePage />},
         ],
       },
       {
-        path: '/client',
+        path: APP_ROUTES.CLIENT,
         element: <ClientLayout />,
         children: [
-          { index: true, element: <Navigate to="schedule" replace /> },
-          { path: 'schedule', element: <ClientSchedulePage /> },
-          { path: 'profile', element: <ClientProfilePage /> },
+          {index: true, element: <Navigate to="schedule" replace />},
+          {path: 'schedule', element: <ClientSchedulePage />},
+          {path: 'profile', element: <ClientProfilePage />},
         ],
       },
-      { path: '*', element: <NotFoundPage /> },
+      {path: APP_ROUTES.LOGIN, loader: guestOnly, element: <LoginPage />},
+      {path: APP_ROUTES.REGISTER, loader: guestOnly, element: <RegisterPage />},
+      {path: '*', element: <NotFoundPage />},
     ],
   },
 ])
