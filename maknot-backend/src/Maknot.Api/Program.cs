@@ -6,6 +6,8 @@ using Maknot.Api.Features.Auth.Login;
 using Maknot.Api.Features.Auth.Register;
 using Maknot.Api.Features.Auth.Session;
 using Maknot.Api.Features.Auth.Tokens;
+using Maknot.Api.Features.SpecialistProfile.Get;
+using Maknot.Api.Features.SpecialistProfile.Update;
 using Maknot.Api.OpenApi;
 using Maknot.Infrastructure;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -32,6 +34,8 @@ builder.Services.AddScoped<RegisterHandler>();
 builder.Services.AddScoped<LoginHandler>();
 builder.Services.AddScoped<RefreshHandler>();
 builder.Services.AddScoped<CurrentUserHandler>();
+builder.Services.AddScoped<GetProfileHandler>();
+builder.Services.AddScoped<UpdateProfileHandler>();
 builder.Services.AddValidatorsFromAssemblyContaining<Program>();
 builder.Services
     .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
