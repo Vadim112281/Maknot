@@ -6,6 +6,9 @@ using Maknot.Api.Features.Auth.Login;
 using Maknot.Api.Features.Auth.Register;
 using Maknot.Api.Features.Auth.Session;
 using Maknot.Api.Features.Auth.Tokens;
+using Maknot.Api.Features.Invites.Create;
+using Maknot.Api.Features.Invites.Get;
+using Maknot.Api.Features.Invites.Register;
 using Maknot.Api.Features.SpecialistProfile.Get;
 using Maknot.Api.Features.SpecialistProfile.Update;
 using Maknot.Api.OpenApi;
@@ -30,12 +33,16 @@ if (jwt?.Key is null || Encoding.UTF8.GetByteCount(jwt.Key) < 32)
 
 builder.Services.AddSingleton(jwt);
 builder.Services.AddScoped<TokenIssuer>();
+builder.Services.AddScoped<AccountCreator>();
 builder.Services.AddScoped<RegisterHandler>();
 builder.Services.AddScoped<LoginHandler>();
 builder.Services.AddScoped<RefreshHandler>();
 builder.Services.AddScoped<CurrentUserHandler>();
 builder.Services.AddScoped<GetProfileHandler>();
 builder.Services.AddScoped<UpdateProfileHandler>();
+builder.Services.AddScoped<CreateInviteHandler>();
+builder.Services.AddScoped<GetInviteHandler>();
+builder.Services.AddScoped<RegisterClientHandler>();
 builder.Services.AddValidatorsFromAssemblyContaining<Program>();
 builder.Services
     .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)

@@ -1,6 +1,6 @@
 namespace Maknot.Api.Common;
 
-public enum ErrorType { Unauthorized, Conflict }
+public enum ErrorType { Unauthorized, Conflict, NotFound }
 
 public sealed record Error(ErrorType Type, string Message);
 

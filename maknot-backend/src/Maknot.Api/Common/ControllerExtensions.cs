@@ -37,6 +37,10 @@ public static class ControllerExtensions
         {
             statusCode = StatusCodes.Status409Conflict;
         }
+        else if (error.Type == ErrorType.NotFound)
+        {
+            statusCode = StatusCodes.Status404NotFound;
+        }
 
         return controller.Problem(detail: error.Message, statusCode: statusCode);
     }

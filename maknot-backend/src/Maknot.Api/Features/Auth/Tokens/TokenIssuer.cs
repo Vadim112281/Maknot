@@ -46,6 +46,6 @@ public sealed class TokenIssuer(AppDbContext db, UserManager<User> userManager, 
             UserResponse.FromUser(user, role));
     }
 
-    public static string Hash(string refreshToken) =>
-        Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(refreshToken)));
+    public static string Hash(string token) =>
+        Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(token)));
 }
