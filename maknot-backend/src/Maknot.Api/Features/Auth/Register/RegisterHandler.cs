@@ -2,59 +2,25 @@ using Maknot.Api.Common;
 using Maknot.Api.Features.Auth.Tokens;
 using Maknot.Infrastructure.Identity;
 using Maknot.Infrastructure.Persistence;
-using Microsoft.AspNetCore.Identity;
-using Microsoft.EntityFrameworkCore;
-using Npgsql;
 
 namespace Maknot.Api.Features.Auth.Register;
 
-public sealed class RegisterHandler(AppDbContext db, UserManager<User> userManager, TokenIssuer tokenIssuer)
+public sealed class RegisterHandler(AppDbContext db, AccountCreator accountCreator, TokenIssuer tokenIssuer)
 {
-    private static readonly Error EmailTaken = new(ErrorType.Conflict, "Email is already registered.");
-
     public async Task<Result<AuthResponse>> HandleAsync(
         RegisterRequest request, CancellationToken cancellationToken)
     {
         await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
-        var email = request.Email.Trim();
-        var user = new User
+        var user = new User { FullName = request.FullName, Email = request.Email };
+        var account = await accountCreator.CreateAsync(user, request.Password, RoleNames.Specialist);
+        if (account.Error is not null)
         {
-            FullName = request.FullName.Trim(),
-            Email = email,
-            UserName = email
-        };
-
-        try
-        {
-            var created = await userManager.CreateAsync(user, request.Password);
-            if (created.Errors.Any(e => e.Code is "DuplicateEmail" or "DuplicateUserName"))
-            {
-                return EmailTaken;
-            }
-
-            ThrowIfFailed(created);
-        }
-        // Concurrent registration with the same email passes Identity's check.
-        catch (DbUpdateException e) when (e.InnerException is PostgresException
-            { SqlState: PostgresErrorCodes.UniqueViolation })
-        {
-            return EmailTaken;
+            return account.Error;
         }
 
-        ThrowIfFailed(await userManager.AddToRoleAsync(user, RoleNames.Specialist));
-
-        var response = await tokenIssuer.IssueAsync(user, cancellationToken);
+        var response = await tokenIssuer.IssueAsync(account.Value!, cancellationToken);
         await transaction.CommitAsync(cancellationToken);
         
         return response;
-    }
-
-    private static void ThrowIfFailed(IdentityResult result)
-    {
-        if (!result.Succeeded)
-        {
-            throw new InvalidOperationException(
-                string.Join(", ", result.Errors.Select(e => e.Code)));
-        }
     }
 }
