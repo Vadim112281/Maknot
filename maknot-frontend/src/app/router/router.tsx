@@ -1,18 +1,19 @@
-import {createBrowserRouter, Navigate} from 'react-router-dom'
+import {createBrowserRouter, Navigate} from 'react-router-dom';
 
-import {guestOnly, specialistOnly} from '@/app/guards/guards'
-import {ClientLayout} from '@/app/layouts/client/ClientLayout'
-import {SpecialistLayout} from '@/app/layouts/specialist/SpecialistLayout'
-import {ErrorPage} from '@/pages/ErrorPage'
-import {LoginPage} from '@/pages/auth/LoginPage'
-import {RegisterPage} from '@/pages/auth/RegisterPage'
-import {ClientProfilePage} from '@/pages/client/ClientProfilePage'
-import {ClientSchedulePage} from '@/pages/client/ClientSchedulePage'
-import {NotFoundPage} from '@/pages/NotFoundPage'
-import {SpecialistClientsPage} from '@/pages/specialist/SpecialistClientsPage'
-import {SpecialistProfilePage} from '@/pages/specialist/SpecialistProfilePage'
-import {SpecialistSchedulePage} from '@/pages/specialist/SpecialistSchedulePage'
-import {APP_ROUTES} from '@/shared/config/routes'
+import {clientOnly, guestOnly, specialistOnly} from '@/app/guards/guards';
+import {ClientLayout} from '@/app/layouts/client/ClientLayout';
+import {SpecialistLayout} from '@/app/layouts/specialist/SpecialistLayout';
+import {ErrorPage} from '@/pages/ErrorPage';
+import {LoginPage} from '@/pages/auth/LoginPage';
+import {RegisterPage} from '@/pages/auth/RegisterPage';
+import {ClientProfilePage} from '@/pages/client/ClientProfilePage';
+import {ClientSchedulePage} from '@/pages/client/ClientSchedulePage';
+import {InvitePage} from '@/pages/invite/InvitePage';
+import {NotFoundPage} from '@/pages/NotFoundPage';
+import {SpecialistClientsPage} from '@/pages/specialist/SpecialistClientsPage';
+import {SpecialistProfilePage} from '@/pages/specialist/SpecialistProfilePage';
+import {SpecialistSchedulePage} from '@/pages/specialist/SpecialistSchedulePage';
+import {APP_ROUTES} from '@/shared/config/routes';
 
 export const router = createBrowserRouter([
   {
@@ -32,6 +33,7 @@ export const router = createBrowserRouter([
       },
       {
         path: APP_ROUTES.CLIENT,
+        loader: clientOnly,
         element: <ClientLayout />,
         children: [
           {index: true, element: <Navigate to="schedule" replace />},
@@ -41,7 +43,8 @@ export const router = createBrowserRouter([
       },
       {path: APP_ROUTES.LOGIN, loader: guestOnly, element: <LoginPage />},
       {path: APP_ROUTES.REGISTER, loader: guestOnly, element: <RegisterPage />},
+      {path: APP_ROUTES.INVITE, element: <InvitePage />},
       {path: '*', element: <NotFoundPage />},
     ],
   },
-])
+]);
