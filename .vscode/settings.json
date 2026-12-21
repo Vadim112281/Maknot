@@ -1,4 +1,5 @@
 {
+  "typescript.format.semicolons": "insert",
   "typescript.format.insertSpaceAfterOpeningAndBeforeClosingNonemptyBraces": false,
   "[typescript][typescriptreact]": {
     "editor.formatOnSave": true,

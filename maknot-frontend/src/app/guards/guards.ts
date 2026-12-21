@@ -1,22 +1,26 @@
-import {redirect} from 'react-router-dom'
+import {redirect} from 'react-router-dom';
 
-import {ROLE} from '@/shared/auth/roles'
-import {getSession} from '@/shared/auth/session'
-import {APP_ROUTES, getHomePath} from '@/shared/config/routes'
+import {ROLE, type Role} from '@/shared/auth/roles';
+import {getSession} from '@/shared/auth/session';
+import {APP_ROUTES, getHomePath} from '@/shared/config/routes';
 
 // React Router calls these before opening a page.
 // redirect(...) - send the user to another page. null - allow this page.
-export const specialistOnly = () => {
-  const session = getSession()
+const roleOnly = (role: Role) => () => {
+  const session = getSession();
 
-  if (!session) return redirect(APP_ROUTES.LOGIN)
-  if (session.user.role !== ROLE.SPECIALIST) return redirect(getHomePath(session.user.role))
+  if (!session) return redirect(APP_ROUTES.LOGIN);
+  if (session.user.role !== role) return redirect(getHomePath(session.user.role));
 
-  return null
-}
+  return null;
+};
+
+export const specialistOnly = roleOnly(ROLE.SPECIALIST);
+
+export const clientOnly = roleOnly(ROLE.CLIENT);
 
 export const guestOnly = () => {
-  const session = getSession()
+  const session = getSession();
 
-  return session ? redirect(getHomePath(session.user.role)) : null
-}
+  return session ? redirect(getHomePath(session.user.role)) : null;
+};

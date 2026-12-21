@@ -4,4 +4,5 @@ export const AUTH_ENDPOINTS = {
   REFRESH: '/auth/refresh',
   LOGOUT: '/auth/logout',
   ME: '/auth/me',
-} as const
+  REGISTER_BY_INVITE: (token: string) => `/invites/${encodeURIComponent(token)}/register`,
+} as const;
