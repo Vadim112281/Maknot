@@ -6,6 +6,7 @@ using Maknot.Api.Features.Auth.Login;
 using Maknot.Api.Features.Auth.Register;
 using Maknot.Api.Features.Auth.Session;
 using Maknot.Api.Features.Auth.Tokens;
+using Maknot.Api.Features.Clients.List;
 using Maknot.Api.Features.Invites.Create;
 using Maknot.Api.Features.Invites.Get;
 using Maknot.Api.Features.Invites.Register;
@@ -43,6 +44,7 @@ builder.Services.AddScoped<UpdateProfileHandler>();
 builder.Services.AddScoped<CreateInviteHandler>();
 builder.Services.AddScoped<GetInviteHandler>();
 builder.Services.AddScoped<RegisterClientHandler>();
+builder.Services.AddScoped<ListClientsHandler>();
 builder.Services.AddValidatorsFromAssemblyContaining<Program>();
 builder.Services
     .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
