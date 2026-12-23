@@ -1,4 +1,4 @@
-import {apiRequest} from '@/shared/api/client';
+import {apiRequest} from '@/shared/api/httpClient';
 
 export type Client = {id: string; fullName: string; phone: string | null; email: string;};
 

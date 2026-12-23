@@ -1,6 +1,6 @@
 import {useEffect, useState} from 'react';
 
-import {getClients, type Client} from '@/features/clients/api';
+import {getClients, type Client} from '@/shared/api/clients';
 import {Button} from '@/shared/ui/Button';
 
 const LOAD_STATUS = {

@@ -1,4 +1,4 @@
-import {apiRequest, withSessionLock} from '@/shared/api/client';
+import {apiRequest, withSessionLock} from '@/shared/api/httpClient';
 import {AUTH_ENDPOINTS} from '@/shared/api/authEndpoints';
 import {HTTP_METHOD} from '@/shared/api/httpMethods';
 import {endSession, getSession, setSession, type Session, type User} from '@/shared/auth/session';

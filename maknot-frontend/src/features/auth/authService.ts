@@ -1,4 +1,4 @@
-import {ApiError} from '@/shared/api/client'
+import {ApiError} from '@/shared/api/httpClient'
 
 export const getAuthErrorMessage = (error: unknown) => {
   if (error instanceof ApiError) {
