@@ -2,7 +2,7 @@ import {useState, type SubmitEvent} from 'react';
 import {Link, useNavigate} from 'react-router-dom';
 
 import {registerByInvite} from '@/features/auth/api';
-import {ApiError} from '@/shared/api/client';
+import {ApiError} from '@/shared/api/httpClient';
 import {APP_ROUTES, getHomePath} from '@/shared/config/routes';
 import {Button} from '@/shared/ui/Button';
 import {TextField} from '@/shared/ui/TextField';

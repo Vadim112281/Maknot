@@ -3,7 +3,7 @@ import {Link, useParams} from 'react-router-dom';
 
 import {InviteRegisterForm} from '@/features/auth/InviteRegisterForm';
 import {getInvite} from '@/features/invite/api';
-import {ApiError} from '@/shared/api/client';
+import {ApiError} from '@/shared/api/httpClient';
 import {getSession} from '@/shared/auth/session';
 import {getHomePath} from '@/shared/config/routes';
 import {Button} from '@/shared/ui/Button';

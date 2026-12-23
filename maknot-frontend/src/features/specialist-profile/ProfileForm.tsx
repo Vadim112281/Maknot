@@ -1,7 +1,7 @@
 import {useState, type ChangeEvent, type SubmitEvent} from 'react'
 
 import {updateProfile, type Profile} from '@/features/specialist-profile/api'
-import {ApiError} from '@/shared/api/client'
+import {ApiError} from '@/shared/api/httpClient'
 import {getSession} from '@/shared/auth/session'
 import {Button} from '@/shared/ui/Button'
 import {TextField} from '@/shared/ui/TextField'

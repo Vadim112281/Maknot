@@ -1,4 +1,4 @@
-import {apiRequest} from '@/shared/api/client';
+import {apiRequest} from '@/shared/api/httpClient';
 import {HTTP_METHOD} from '@/shared/api/httpMethods';
 
 type CreatedInvite = {token: string; expiresAt: string;};
