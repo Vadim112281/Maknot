@@ -1,5 +1,9 @@
 using System.Text;
 using FluentValidation;
+using Maknot.Api.Features.Appointments.Create;
+using Maknot.Api.Features.Appointments.Delete;
+using Maknot.Api.Features.Appointments.List;
+using Maknot.Api.Features.Appointments.Update;
 using Maknot.Api.Features.Auth;
 using Maknot.Api.Features.Auth.CurrentUser;
 using Maknot.Api.Features.Auth.Login;
@@ -45,6 +49,10 @@ builder.Services.AddScoped<CreateInviteHandler>();
 builder.Services.AddScoped<GetInviteHandler>();
 builder.Services.AddScoped<RegisterClientHandler>();
 builder.Services.AddScoped<ListClientsHandler>();
+builder.Services.AddScoped<ListAppointmentsHandler>();
+builder.Services.AddScoped<CreateAppointmentHandler>();
+builder.Services.AddScoped<UpdateAppointmentHandler>();
+builder.Services.AddScoped<DeleteAppointmentHandler>();
 builder.Services.AddValidatorsFromAssemblyContaining<Program>();
 builder.Services
     .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
