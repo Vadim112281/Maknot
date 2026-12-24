@@ -8,13 +8,16 @@ export type Profile = {
   phone: string | null
 }
 
-const PROFILE_ENDPOINT = '/specialist/profile'
+const PROFILE_ENDPOINTS = {
+  SPECIALIST: '/specialist/profile',
+  CLIENT: '/client/specialist',
+} as const
 
 export const getProfile = (signal?: AbortSignal) =>
-  apiRequest<Profile>(PROFILE_ENDPOINT, {signal})
+  apiRequest<Profile>(PROFILE_ENDPOINTS.SPECIALIST, {signal})
 
 export const updateProfile = async (profile: Profile) => {
-  const updated = await apiRequest<Profile>(PROFILE_ENDPOINT, {
+  const updated = await apiRequest<Profile>(PROFILE_ENDPOINTS.SPECIALIST, {
     method: HTTP_METHOD.PUT,
     body: profile,
   })
@@ -27,3 +30,6 @@ export const updateProfile = async (profile: Profile) => {
 
   return updated
 }
+
+export const getClientSpecialist = (signal?: AbortSignal) =>
+  apiRequest<Profile>(PROFILE_ENDPOINTS.CLIENT, {signal})
