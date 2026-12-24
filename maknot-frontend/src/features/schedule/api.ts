@@ -14,6 +14,7 @@ export type AppointmentInput = Pick<Appointment, 'clientId' | 'startsAt' | 'ends
 const APPOINTMENT_ENDPOINTS = {
   ROOT: '/specialist/appointments',
   ITEM: (id: string) => `/specialist/appointments/${encodeURIComponent(id)}`,
+  CLIENT: '/client/appointments',
 } as const;
 
 // Formats a date as local time with its UTC offset, e.g. 2026-12-24T08:00:00+02:00.
@@ -29,11 +30,11 @@ export const toOffsetIso = (date: Date) => {
   return `${day}T${time}${offset < 0 ? '-' : '+'}${zone}`;
 };
 
-export const getAppointments = (from: Date, to: Date, signal?: AbortSignal) => {
-  const query = new URLSearchParams({from: toOffsetIso(from), to: toOffsetIso(to)});
+const toRangeQuery = (from: Date, to: Date) =>
+  new URLSearchParams({from: toOffsetIso(from), to: toOffsetIso(to)});
 
-  return apiRequest<Appointment[]>(`${APPOINTMENT_ENDPOINTS.ROOT}?${query}`, {signal});
-};
+export const getAppointments = (from: Date, to: Date, signal?: AbortSignal) => 
+  apiRequest<Appointment[]>(`${APPOINTMENT_ENDPOINTS.ROOT}?${toRangeQuery(from, to)}`, {signal});
 
 export const createAppointment = (input: AppointmentInput) =>
   apiRequest<Appointment>(APPOINTMENT_ENDPOINTS.ROOT, {method: HTTP_METHOD.POST, body: input});
@@ -43,3 +44,12 @@ export const updateAppointment = (id: string, input: AppointmentInput) =>
 
 export const deleteAppointment = (id: string) =>
   apiRequest<void>(APPOINTMENT_ENDPOINTS.ITEM(id), {method: HTTP_METHOD.DELETE});
+
+export type ClientAppointment = {
+  startsAt: string;
+  endsAt: string;
+  isMine: boolean;
+};
+
+export const getClientAppointments = (from: Date, to: Date, signal?: AbortSignal) => 
+  apiRequest<ClientAppointment[]>(`${APPOINTMENT_ENDPOINTS.CLIENT}?${toRangeQuery(from, to)}`, {signal});

@@ -10,6 +10,7 @@ using Maknot.Api.Features.Auth.Login;
 using Maknot.Api.Features.Auth.Register;
 using Maknot.Api.Features.Auth.Session;
 using Maknot.Api.Features.Auth.Tokens;
+using Maknot.Api.Features.ClientView.ListAppointments;
 using Maknot.Api.Features.Clients.List;
 using Maknot.Api.Features.Invites.Create;
 using Maknot.Api.Features.Invites.Get;
@@ -53,6 +54,7 @@ builder.Services.AddScoped<ListAppointmentsHandler>();
 builder.Services.AddScoped<CreateAppointmentHandler>();
 builder.Services.AddScoped<UpdateAppointmentHandler>();
 builder.Services.AddScoped<DeleteAppointmentHandler>();
+builder.Services.AddScoped<ListClientAppointmentsHandler>();
 builder.Services.AddValidatorsFromAssemblyContaining<Program>();
 builder.Services
     .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
