@@ -6,7 +6,7 @@ import {getInvite} from '@/features/invite/api';
 import {ApiError} from '@/shared/api/httpClient';
 import {getSession} from '@/shared/auth/session';
 import {getHomePath} from '@/shared/config/routes';
-import {Button} from '@/shared/ui/Button';
+import {Button} from '@/shared/ui/Button/Button';
 
 const INVITE_STATUS = {
   LOADING: 'loading',

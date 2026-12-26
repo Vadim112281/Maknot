@@ -8,7 +8,7 @@ import {
   HOUR_PX,
   HOURS,
 } from '@/features/schedule/scheduleService';
-import {Button} from '@/shared/ui/Button';
+import {Button} from '@/shared/ui/Button/Button';
 
 const LOAD_STATUS = {
   LOADING: 'loading',

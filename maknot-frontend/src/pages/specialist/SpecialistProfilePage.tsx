@@ -3,7 +3,7 @@ import {useEffect, useState} from 'react'
 import {LogoutButton} from '@/features/auth/LogoutButton'
 import {getProfile, type Profile} from '@/features/specialist-profile/api'
 import {ProfileForm} from '@/features/specialist-profile/ProfileForm'
-import {Button} from '@/shared/ui/Button'
+import {Button} from '@/shared/ui/Button/Button'
 
 export const SpecialistProfilePage = () => {
   const [profile, setProfile] = useState<Profile | null>(null)

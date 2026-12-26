@@ -1,7 +1,7 @@
 import {useState} from 'react'
 
 import {logout} from '@/features/auth/api'
-import {Button} from '@/shared/ui/Button'
+import {Button} from '@/shared/ui/Button/Button'
 
 export const LogoutButton = () => {
   const [isPending, setIsPending] = useState(false)

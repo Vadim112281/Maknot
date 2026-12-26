@@ -1,0 +1,10 @@
+{
+  "name": "MAKNOT",
+  "short_name": "MAKNOT",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#1b1b20",
+  "theme_color": "#1b1b20",
+  "icons": [{"src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml"}]
+}

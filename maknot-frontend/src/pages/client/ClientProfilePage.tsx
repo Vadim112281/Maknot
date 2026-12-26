@@ -2,7 +2,7 @@ import {useEffect, useState} from 'react';
 
 import {LogoutButton} from '@/features/auth/LogoutButton';
 import {getClientSpecialist, type Profile} from '@/features/specialist-profile/api';
-import {Button} from '@/shared/ui/Button';
+import {Button} from '@/shared/ui/Button/Button';
 
 export const ClientProfilePage = () => {
   const [profile, setProfile] = useState<Profile | null>(null);

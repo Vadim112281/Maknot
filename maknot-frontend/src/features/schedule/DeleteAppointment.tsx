@@ -2,6 +2,7 @@ import {useState} from 'react';
 
 import {deleteAppointment, type Appointment} from '@/features/schedule/api';
 import {getErrorMessage} from '@/features/schedule/appointmentErrors';
+import {Button} from '@/shared/ui/Button/Button';
 
 type DeleteAppointmentProps = {
   appointment: Appointment;
@@ -31,14 +32,14 @@ export const DeleteAppointment = ({appointment, disabled, onBusyChange, onDelete
   return (
     <>
       {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
-      <button
+      <Button
         type="button"
-        className="rounded-lg border border-red-600 px-4 py-3 font-semibold text-red-600 disabled:opacity-50"
+        className="border border-red-600 bg-transparent! text-red-600!"
         disabled={disabled}
         onClick={handleDelete}
       >
         Скасувати запис
-      </button>
+      </Button>
     </>
   );
 };
