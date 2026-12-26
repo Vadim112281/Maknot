@@ -1,1 +1,33 @@
 @import "tailwindcss";
+
+@theme {
+  --color-ink: #f5f5f7;
+  --color-ink-muted: #d1d1d6;
+  --color-ink-placeholder: #c7c7cc;
+  --color-ink-inverse: #1d1d1f;
+  --color-danger-on-dark: #ffa2a2;
+  --color-danger-field: rgb(255 80 80 / 0.22);
+  --color-page: #1b1b20;
+  --color-page-middle: #26262c;
+  --color-page-end: #17171b;
+  --font-auth: -apple-system, BlinkMacSystemFont, 'SF Pro Display', Inter, sans-serif;
+}
+
+@custom-variant short (@media (max-height: 767px));
+
+@utility glass {
+  border: 1px solid rgb(255 255 255 / 0.1);
+  background-image: linear-gradient(135deg, rgb(255 255 255 / 0.14), rgb(255 255 255 / 0.06) 45%, rgb(255 255 255 / 0.11));
+  box-shadow:
+    inset 1.5px 1.5px 1px -1px rgb(255 255 255 / 0.45),
+    inset -1.5px -1.5px 1px -1px rgb(255 255 255 / 0.22),
+    0 18px 36px rgb(0 0 0 / 0.35);
+  backdrop-filter: blur(20px) saturate(160%);
+}
+
+/* Overscroll shows the root background, which the page container does not cover. */
+html:has([data-dark-page]) {
+  background: var(--color-page);
+  color-scheme: dark;
+  overscroll-behavior: none;
+}

@@ -3,8 +3,8 @@ import {generatePath} from 'react-router-dom';
 
 import {createInvite} from '@/features/invite/api';
 import {APP_ROUTES} from '@/shared/config/routes';
-import {Button} from '@/shared/ui/Button';
-import {TextField} from '@/shared/ui/TextField';
+import {Button} from '@/shared/ui/Button/Button';
+import {TextField} from '@/shared/ui/TextField/TextField';
 
 const COPY_STATUS = {
   IDLE: 'idle',

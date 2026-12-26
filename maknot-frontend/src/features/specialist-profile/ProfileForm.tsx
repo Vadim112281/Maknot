@@ -3,8 +3,8 @@ import {useState, type ChangeEvent, type SubmitEvent} from 'react'
 import {updateProfile, type Profile} from '@/features/specialist-profile/api'
 import {ApiError} from '@/shared/api/httpClient'
 import {getSession} from '@/shared/auth/session'
-import {Button} from '@/shared/ui/Button'
-import {TextField} from '@/shared/ui/TextField'
+import {Button} from '@/shared/ui/Button/Button'
+import {TextField} from '@/shared/ui/TextField/TextField'
 
 type ProfileFormProps = {initialProfile: Profile}
 

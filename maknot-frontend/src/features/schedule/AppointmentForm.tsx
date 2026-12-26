@@ -5,8 +5,8 @@ import {getErrorMessage} from '@/features/schedule/appointmentErrors';
 import {ClientSelect} from '@/features/schedule/ClientSelect';
 import {DeleteAppointment} from '@/features/schedule/DeleteAppointment';
 import {toDateValue, toTimeValue} from '@/features/schedule/scheduleService';
-import {Button} from '@/shared/ui/Button';
-import {TextField} from '@/shared/ui/TextField';
+import {Button} from '@/shared/ui/Button/Button';
+import {TextField} from '@/shared/ui/TextField/TextField';
 
 const DEFAULT_DURATION_MS = 60 * 60 * 1000;
 
@@ -95,9 +95,9 @@ export const AppointmentForm = ({slot, onSaved, onBack}: AppointmentFormProps) =
           onBusyChange={setIsBusy}
           onDeleted={() => onSaved(start)}
         />}
-      <button type="button" className="py-3 text-gray-600" disabled={isBusy} onClick={onBack}>
+      <Button type="button" className="bg-transparent! text-gray-600!" disabled={isBusy} onClick={onBack}>
         Назад
-      </button>
+      </Button>
     </form>
   );
 };

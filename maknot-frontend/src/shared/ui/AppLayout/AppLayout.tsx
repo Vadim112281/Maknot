@@ -1,19 +1,21 @@
-import {NavLink, Outlet} from 'react-router-dom'
+import {NavLink, Outlet} from 'react-router-dom';
 
 type NavItem = {
-  to: string
-  label: string
-}
+  to: string;
+  label: string;
+};
 
-export function AppLayout({navItems}: {navItems: NavItem[]}) {
+export const AppLayout = ({navItems}: {navItems: NavItem[];}) => {
   return (
     <div className="mx-auto flex min-h-svh max-w-3xl flex-col">
-      <header className="border-b border-gray-200 px-4 py-3 font-semibold">
+      <div className="border-b border-gray-200 px-4 py-3 font-semibold">
         MAKNOT
-      </header>
-      <main className="flex-1 p-4">
+      </div>
+
+      <div className="flex-1 p-4">
         <Outlet />
-      </main>
+      </div>
+
       <nav className="sticky bottom-0 flex border-t border-gray-200 bg-white">
         {navItems.map(({to, label}) => (
           <NavLink
@@ -28,5 +30,5 @@ export function AppLayout({navItems}: {navItems: NavItem[]}) {
         ))}
       </nav>
     </div>
-  )
-}
+  );
+};
