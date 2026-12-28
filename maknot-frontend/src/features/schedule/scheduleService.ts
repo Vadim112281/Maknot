@@ -36,3 +36,16 @@ export const getBlockPosition = (start: Date, end: Date, nextStart?: Date) => {
 
   return {top: (top / 60) * HOUR_PX, height: (height / 60) * HOUR_PX};
 };
+
+const MS_IN_MINUTE = 60_000;
+
+export const getAppointmentLabels = (startsAt: string, endsAt: string) => {
+  const start = new Date(startsAt);
+  const isToday = start.toDateString() === new Date().toDateString();
+
+  return {
+    time: formatTime(start),
+    day: isToday ? 'Сьогодні' : start.toLocaleDateString('uk-UA', {weekday: 'long', day: 'numeric', month: 'long'}),
+    minutes: Math.round((Date.parse(endsAt) - start.getTime()) / MS_IN_MINUTE),
+  };
+};

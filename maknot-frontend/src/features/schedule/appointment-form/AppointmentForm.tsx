@@ -2,8 +2,8 @@ import {useState, type SubmitEvent} from 'react';
 
 import {createAppointment, toOffsetIso, updateAppointment, type Appointment} from '@/features/schedule/api';
 import {getErrorMessage} from '@/features/schedule/appointmentErrors';
-import {ClientSelect} from '@/features/schedule/ClientSelect';
-import {DeleteAppointment} from '@/features/schedule/DeleteAppointment';
+import {ClientSelect} from '@/features/schedule/appointment-form/ClientSelect';
+import {DeleteAppointment} from '@/features/schedule/appointment-form/DeleteAppointment';
 import {toDateValue, toTimeValue} from '@/features/schedule/scheduleService';
 import {Button} from '@/shared/ui/Button/Button';
 import {TextField} from '@/shared/ui/TextField/TextField';

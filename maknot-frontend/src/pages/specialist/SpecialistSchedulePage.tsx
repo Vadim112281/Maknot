@@ -1,8 +1,8 @@
 import {useState} from 'react';
 
 import type {Appointment} from '@/features/schedule/api';
-import {AppointmentForm} from '@/features/schedule/AppointmentForm';
-import {WeekSchedule} from '@/features/schedule/WeekSchedule';
+import {AppointmentForm} from '@/features/schedule/appointment-form/AppointmentForm';
+import {WeekSchedule} from '@/features/schedule/week/WeekSchedule';
 
 export function SpecialistSchedulePage() {
   const [selectedDay, setSelectedDay] = useState(() => new Date());

@@ -31,7 +31,7 @@ export const AuthLayout = ({
   onSubmit,
   children,
 }: AuthLayoutProps) => (
-  <div data-dark-page className="fixed inset-0 flex flex-col overflow-y-auto bg-linear-to-b from-page via-page-middle via-55% to-page-end px-5 pt-4 pb-12 font-auth text-ink scheme-dark">
+  <div className="fixed inset-0 flex flex-col overflow-y-auto bg-linear-to-b from-page via-page-middle via-55% to-page-end px-5 pt-4 pb-12 font-auth text-ink">
     <div className="mx-auto my-auto w-full max-w-sm">
       {/* Static sample day, never real data. Gives way on low screens so the form fits without scrolling. */}
       <div aria-hidden="true" className="mb-7 flex flex-col items-center gap-2.5 short:hidden">
