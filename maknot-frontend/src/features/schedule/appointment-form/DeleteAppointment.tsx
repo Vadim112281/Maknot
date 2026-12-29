@@ -31,10 +31,10 @@ export const DeleteAppointment = ({appointment, disabled, onBusyChange, onDelete
 
   return (
     <>
-      {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
+      {error && <p role="alert" className="text-sm text-danger-on-dark">{error}</p>}
       <Button
         type="button"
-        className="border border-red-600 bg-transparent! text-red-600!"
+        className="border border-danger-on-dark/50 bg-transparent! text-danger-on-dark!"
         disabled={disabled}
         onClick={handleDelete}
       >

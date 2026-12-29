@@ -3,6 +3,8 @@ import {toOffsetIso} from '@/features/schedule/api';
 export const START_HOUR = 8;
 export const END_HOUR = 21;
 export const HOUR_PX = 64;
+// How far ahead of now a new appointment starts when its hour is already running.
+export const SOONEST_MS = 5 * 60 * 1000;
 const DAY_MINUTES = (END_HOUR - START_HOUR) * 60;
 const MIN_BLOCK_MINUTES = 20;
 export const HOURS = Array.from({length: END_HOUR - START_HOUR}, (_, index) => START_HOUR + index);

@@ -1,6 +1,6 @@
 import {getClientAppointments} from '@/features/schedule/api';
 import {formatTime} from '@/features/schedule/scheduleService';
-import {WeekGrid} from '@/features/schedule/week/WeekGrid';
+import {WeekSchedule} from '@/features/schedule/week/WeekSchedule';
 
 type ClientWeekScheduleProps = {
   selectedDay: Date;
@@ -8,16 +8,16 @@ type ClientWeekScheduleProps = {
 };
 
 export const ClientWeekSchedule = ({selectedDay, onSelectDay}: ClientWeekScheduleProps) => (
-  <WeekGrid
+  <WeekSchedule
     selectedDay={selectedDay}
     onSelectDay={onSelectDay}
-    load={getClientAppointments}
+    loadAppointments={getClientAppointments}
     renderBlock={({startsAt, endsAt, isMine}) => (
       <div
-        className={`flex size-full items-start gap-1 overflow-hidden rounded-lg border px-2 text-xs ${isMine ? 'border-violet-300 bg-violet-100' : 'border-gray-300 bg-gray-100 text-gray-600'}`}
+        className={`flex size-full items-center gap-2 overflow-hidden rounded-2xl border px-3 text-sm leading-tight ${isMine ? 'border-ink bg-ink text-ink-inverse' : 'border-dashed border-white/25 text-ink-muted'}`}
       >
-        <span className="font-medium">{isMine ? 'Ви' : 'Зайнято'}</span>
-        {formatTime(new Date(startsAt))}–{formatTime(new Date(endsAt))}
+        <span className={isMine ? 'text-lg font-bold' : 'font-semibold'}>{isMine ? 'Ви' : 'Зайнято'}</span>
+        <span className="tabular-nums">{formatTime(new Date(startsAt))}–{formatTime(new Date(endsAt))}</span>
       </div>
     )}
   />

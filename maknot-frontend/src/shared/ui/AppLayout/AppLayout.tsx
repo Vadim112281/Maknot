@@ -7,13 +7,13 @@ type NavItem = {
 
 export const AppLayout = ({navItems}: {navItems: NavItem[];}) => {
   return (
-    <div className="min-h-svh bg-linear-to-b from-page via-page-middle via-55% to-page-end font-auth text-ink">
-      <div className="mx-auto flex min-h-svh max-w-3xl flex-col">
-        <div className="flex-1 p-4 pt-7">
+    <div className="h-svh bg-linear-to-b from-page via-page-middle via-55% to-page-end font-auth text-ink">
+      <div className="mx-auto flex h-full max-w-3xl flex-col">
+        <div className="min-h-0 flex-1 overflow-y-auto p-4 pt-7">
           <Outlet />
         </div>
 
-        <nav className="glass sticky bottom-3 mx-4 mb-3 flex rounded-full p-1.5">
+        <nav className="glass mx-4 mb-3 flex rounded-full p-1.5">
           {navItems.map(({to, label}) => (
             <NavLink
               key={to}

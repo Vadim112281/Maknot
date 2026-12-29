@@ -37,7 +37,7 @@ export const ClientSelect = ({value, onChange}: ClientSelectProps) => {
       <label className="flex flex-col gap-1 text-sm">
         Клієнт
         <select
-          className="rounded-lg border border-gray-300 bg-white px-3 py-3 text-base"
+          className="rounded-lg border border-white/12 bg-transparent px-3 py-3 text-base"
           value={value}
           onChange={(event) => onChange(event.target.value)}
           required
@@ -51,7 +51,7 @@ export const ClientSelect = ({value, onChange}: ClientSelectProps) => {
       {clients?.length === 0 && <p className="text-sm">Клієнтів ще немає. Створіть інвайт на сторінці «Клієнти»</p>}
       {isLoadFailed && (
         <div className="flex flex-col gap-2">
-          <p role="alert" className="text-sm text-red-600">Не вдалося завантажити клієнтів</p>
+          <p role="alert" className="text-sm text-danger-on-dark">Не вдалося завантажити клієнтів</p>
           <Button type="button" onClick={handleRetry}>Спробувати ще раз</Button>
         </div>
       )}
