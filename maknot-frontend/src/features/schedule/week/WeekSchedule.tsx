@@ -1,6 +1,6 @@
 import {getAppointments, type Appointment} from '@/features/schedule/api';
 import {formatTime} from '@/features/schedule/scheduleService';
-import {WeekGrid} from '@/features/schedule/WeekGrid';
+import {WeekGrid} from '@/features/schedule/week/WeekGrid';
 
 type WeekScheduleProps = {
   selectedDay: Date;

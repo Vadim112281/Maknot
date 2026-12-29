@@ -26,7 +26,7 @@
 }
 
 /* Overscroll shows the root background, which the page container does not cover. */
-html:has([data-dark-page]) {
+html {
   background: var(--color-page);
   color-scheme: dark;
   overscroll-behavior: none;
