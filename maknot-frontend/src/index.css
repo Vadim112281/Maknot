@@ -10,6 +10,7 @@
   --color-page: #1b1b20;
   --color-page-middle: #26262c;
   --color-page-end: #17171b;
+  --color-surface: #36363d;
   --font-auth: -apple-system, BlinkMacSystemFont, 'SF Pro Display', Inter, sans-serif;
 }
 
@@ -30,4 +31,8 @@ html {
   background: var(--color-page);
   color-scheme: dark;
   overscroll-behavior: none;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
 }

@@ -1,11 +1,13 @@
 import {useState, type SubmitEvent} from 'react';
 
+import {ChevronIcon} from '@/features/schedule/ChevronIcon';
 import {createAppointment, toOffsetIso, updateAppointment, type Appointment} from '@/features/schedule/api';
 import {getErrorMessage} from '@/features/schedule/appointmentErrors';
 import {ClientSelect} from '@/features/schedule/appointment-form/ClientSelect';
 import {DeleteAppointment} from '@/features/schedule/appointment-form/DeleteAppointment';
-import {toDateValue, toTimeValue} from '@/features/schedule/scheduleService';
+import {END_HOUR, SOONEST_MS, toDateValue, toTimeValue} from '@/features/schedule/scheduleService';
 import {Button} from '@/shared/ui/Button/Button';
+import {RoundButton} from '@/shared/ui/RoundButton/RoundButton';
 import {TextField} from '@/shared/ui/TextField/TextField';
 
 const DEFAULT_DURATION_MS = 60 * 60 * 1000;
@@ -19,13 +21,21 @@ type AppointmentFormProps = {
 
 export const AppointmentForm = ({slot, onSaved, onBack}: AppointmentFormProps) => {
   const appointment = slot instanceof Date ? undefined : slot;
-  const start = slot instanceof Date ? slot : new Date(slot.startsAt);
+  // The current hour has already started: offer the nearest time that can still be booked.
+  const [start] = useState(() => {
+    if (!(slot instanceof Date)) return new Date(slot.startsAt);
+    return slot < new Date() ? new Date(Date.now() + SOONEST_MS) : slot;
+  });
   const [clientId, setClientId] = useState(appointment?.clientId ?? '');
   const [today] = useState(() => toDateValue(new Date()));
   const [date, setDate] = useState(() => toDateValue(start));
   const [startTime, setStartTime] = useState(() => toTimeValue(start));
   const [endTime, setEndTime] = useState(() =>
-    toTimeValue(appointment ? new Date(appointment.endsAt) : new Date(start.getTime() + DEFAULT_DURATION_MS)),
+    toTimeValue(
+      appointment
+        ? new Date(appointment.endsAt)
+        : new Date(Math.min(start.getTime() + DEFAULT_DURATION_MS, new Date(start).setHours(END_HOUR, 0, 0, 0))),
+    ),
   );
   const [error, setError] = useState<string | null>(null);
   // Shared by saving and cancelling, so the two requests cannot run at once.
@@ -55,49 +65,53 @@ export const AppointmentForm = ({slot, onSaved, onBack}: AppointmentFormProps) =
 
   return (
     <form onSubmit={handleSubmit} className="flex w-full flex-col gap-4">
-      <h2 className="font-semibold">{appointment ? 'Редагування запису' : 'Новий запис'}</h2>
+      <div className="flex items-center gap-3">
+        <RoundButton aria-label="Назад" disabled={isBusy} onClick={onBack}>
+          <ChevronIcon />
+        </RoundButton>
+        <h1 className="text-3xl font-bold tracking-tight">{appointment ? 'Запис' : 'Новий запис'}</h1>
+      </div>
 
-      <fieldset disabled={isBusy} className="contents">
-        <ClientSelect value={clientId} onChange={setClientId} />
-        <TextField
-          label="Дата"
-          type="date"
-          value={date}
-          min={today}
-          onChange={(event) => setDate(event.target.value)}
-          required
-        />
-        <TextField
-          label="Початок"
-          type="time"
-          value={startTime}
-          min="08:00"
-          max="21:00"
-          onChange={(event) => setStartTime(event.target.value)}
-          required
-        />
-        <TextField
-          label="Кінець"
-          type="time"
-          value={endTime}
-          min="08:00"
-          max="21:00"
-          onChange={(event) => setEndTime(event.target.value)}
-          required
-        />
-      </fieldset>
+      <div className="flex flex-col gap-4 rounded-4xl bg-surface p-4">
+        <fieldset disabled={isBusy} className="contents">
+          <ClientSelect value={clientId} onChange={setClientId} />
+          <TextField
+            label="Дата"
+            type="date"
+            value={date}
+            min={today}
+            onChange={(event) => setDate(event.target.value)}
+            required
+          />
+          <TextField
+            label="Початок"
+            type="time"
+            value={startTime}
+            min="08:00"
+            max="21:00"
+            onChange={(event) => setStartTime(event.target.value)}
+            required
+          />
+          <TextField
+            label="Кінець"
+            type="time"
+            value={endTime}
+            min="08:00"
+            max="21:00"
+            onChange={(event) => setEndTime(event.target.value)}
+            required
+          />
+        </fieldset>
 
-      {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
-      <Button type="submit" disabled={isBusy}>Зберегти</Button>
+        {error && <p role="alert" className="text-sm text-danger-on-dark">{error}</p>}
+        <Button type="submit" disabled={isBusy}>Зберегти</Button>
+      </div>
       {appointment && <DeleteAppointment
           appointment={appointment}
           disabled={isBusy}
           onBusyChange={setIsBusy}
           onDeleted={() => onSaved(start)}
         />}
-      <Button type="button" className="bg-transparent! text-gray-600!" disabled={isBusy} onClick={onBack}>
-        Назад
-      </Button>
     </form>
   );
 };
