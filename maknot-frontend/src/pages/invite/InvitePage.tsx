@@ -7,6 +7,7 @@ import {ApiError} from '@/shared/api/httpClient';
 import {getSession} from '@/shared/auth/session';
 import {getHomePath} from '@/shared/config/routes';
 import {Button} from '@/shared/ui/Button/Button';
+import {MessageCard} from '@/shared/ui/MessageCard/MessageCard';
 
 const INVITE_STATUS = {
   LOADING: 'loading',
@@ -96,11 +97,5 @@ export const InvitePage = () => {
     return <p role="status" className="text-ink-muted">Завантаження…</p>;
   };
 
-  return (
-    <div className="flex min-h-svh flex-col justify-center bg-linear-to-b from-page via-page-middle via-55% to-page-end px-4 py-7 font-auth text-ink">
-      <div className="glass mx-auto flex w-full max-w-sm flex-col gap-3 rounded-4xl px-5.5 py-7 text-center">
-        {renderContent()}
-      </div>
-    </div>
-  );
+  return <MessageCard>{renderContent()}</MessageCard>;
 };

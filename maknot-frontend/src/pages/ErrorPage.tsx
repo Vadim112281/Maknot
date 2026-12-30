@@ -1,10 +1,10 @@
+import {MessageCard} from '@/shared/ui/MessageCard/MessageCard';
+
 export function ErrorPage() {
   return (
-    <main className="p-4">
-      <h1 className="text-xl font-semibold">Щось пішло не так</h1>
-      <a href="/" className="mt-4 inline-block py-2 text-violet-700 underline">
-        На головну
-      </a>
-    </main>
-  )
+    <MessageCard withHomeLink>
+      <h1 className="text-3xl leading-tight font-bold tracking-tight">Щось пішло не так</h1>
+      <p className="text-ink-muted">Спробуйте повернутися на головну.</p>
+    </MessageCard>
+  );
 }
