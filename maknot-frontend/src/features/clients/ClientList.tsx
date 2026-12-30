@@ -1,6 +1,7 @@
 import {useEffect, useState} from 'react';
 
 import {getClients, type Client} from '@/shared/api/clients';
+import {Avatar} from '@/shared/ui/Avatar/Avatar';
 import {Button} from '@/shared/ui/Button/Button';
 
 const LOAD_STATUS = {
@@ -37,26 +38,29 @@ export const ClientList = () => {
     setAttempt((value) => value + 1);
   };
 
-  if (status === LOAD_STATUS.LOADING) return <p role="status">Завантаження…</p>;
+  if (status === LOAD_STATUS.LOADING) return <p role="status" className="text-ink-muted">Завантаження…</p>;
 
   if (status === LOAD_STATUS.ERROR) {
     return (
-      <div className="flex flex-col gap-4">
-        <p role="alert" className="text-sm text-red-600">Не вдалося завантажити клієнтів</p>
+      <div className="flex flex-col gap-3">
+        <p role="alert" className="text-sm text-danger-on-dark">Не вдалося завантажити клієнтів</p>
         <Button type="button" onClick={handleRetry}>Спробувати ще раз</Button>
       </div>
     );
   }
 
-  if (clients.length === 0) return <p>Клієнтів ще немає. Створіть інвайт і надішліть клієнту</p>;
+  if (clients.length === 0) return <p className="text-ink-muted">Клієнтів ще немає. Натисніть «+» і надішліть клієнту посилання</p>;
 
   return (
-    <ul className="flex w-full flex-col gap-3">
+    <ul className="glass w-full divide-y divide-white/12 rounded-3xl">
       {clients.map(({id, fullName, phone, email}) => (
-        <li key={id} className="rounded-lg border border-gray-200 p-4">
-          <p className="font-medium">{fullName}</p>
-          {phone && <p className="text-sm text-gray-600">{phone}</p>}
-          <p className="break-all text-sm text-gray-600">{email}</p>
+        <li key={id} className="flex items-center gap-3.5 px-4 py-3.5">
+          <Avatar fullName={fullName} className="size-11" />
+          <div className="min-w-0 wrap-anywhere">
+            <p className="font-semibold">{fullName}</p>
+            {phone && <p className="text-sm text-ink-muted">{phone}</p>}
+            <p className="text-sm text-ink-muted">{email}</p>
+          </div>
         </li>
       ))}
     </ul>
