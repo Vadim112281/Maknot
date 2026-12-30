@@ -2,6 +2,7 @@ import {type ComponentProps, type ReactNode} from 'react';
 import {Link} from 'react-router-dom';
 
 import {Button} from '@/shared/ui/Button/Button';
+import {FieldGroup} from '@/shared/ui/FieldGroup/FieldGroup';
 import {PreviewCard, type PreviewCardProps} from '@/pages/auth/AuthLayout/PreviewCard';
 
 type AuthLayoutProps = Pick<ComponentProps<'form'>, 'onSubmit' | 'children'> & {
@@ -44,9 +45,9 @@ export const AuthLayout = ({
       {subtitle && <p className="mt-2 text-center text-balance text-base text-ink-muted">{subtitle}</p>}
 
       <form onSubmit={onSubmit} {...formProps} className="glass mt-6 flex flex-col gap-3.5 rounded-4xl p-4.5">
-        <div className="divide-y divide-white/12 overflow-hidden rounded-2xl border border-white/12 bg-white/7 *:first:rounded-t-2xl *:last:rounded-b-2xl">
+        <FieldGroup>
           {children}
-        </div>
+        </FieldGroup>
 
         {(messages.length > 0 || error) && (
           <div role="alert" className="text-sm text-danger-on-dark">

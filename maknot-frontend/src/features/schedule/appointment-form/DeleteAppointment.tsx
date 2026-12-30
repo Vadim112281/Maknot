@@ -30,7 +30,7 @@ export const DeleteAppointment = ({appointment, disabled, onBusyChange, onDelete
   };
 
   return (
-    <>
+    <div className="mt-auto flex flex-col gap-3">
       {error && <p role="alert" className="text-sm text-danger-on-dark">{error}</p>}
       <Button
         type="button"
@@ -40,6 +40,6 @@ export const DeleteAppointment = ({appointment, disabled, onBusyChange, onDelete
       >
         Скасувати запис
       </Button>
-    </>
+    </div>
   );
 };
