@@ -1,4 +1,4 @@
-import {type ComponentProps} from 'react';
+import {type ComponentProps, type ReactNode} from 'react';
 import {Link} from 'react-router-dom';
 
 import {Button} from '@/shared/ui/Button/Button';
@@ -8,13 +8,13 @@ type AuthLayoutProps = Pick<ComponentProps<'form'>, 'onSubmit' | 'children'> & {
   formProps: Pick<ComponentProps<'form'>, 'onInvalid' | 'onBlur' | 'onInput'>;
   messages: [name: string, message: string][];
   previewCards: PreviewCardProps[];
-  title: string;
+  title: ReactNode;
   subtitle?: string;
   error: string | null;
   buttonText: string;
   isSubmitting: boolean;
-  footerLinkTo: string;
-  footerLinkText: string;
+  footerLinkTo?: string;
+  footerLinkText?: string;
 };
 
 export const AuthLayout = ({
@@ -64,8 +64,10 @@ export const AuthLayout = ({
       </form>
     </div>
 
-    <Link to={footerLinkTo} className="mt-4 py-2.5 text-center text-base text-ink-muted">
-      {footerLinkText}
-    </Link>
+    {footerLinkTo && (
+      <Link to={footerLinkTo} className="mt-4 py-2.5 text-center text-base text-ink-muted">
+        {footerLinkText}
+      </Link>
+    )}
   </div>
 );

@@ -1,8 +1,8 @@
 import {useEffect, useState} from 'react';
 import {Link, useParams} from 'react-router-dom';
 
-import {InviteRegisterForm} from '@/features/auth/InviteRegisterForm';
 import {getInvite} from '@/features/invite/api';
+import {InviteRegisterForm} from '@/pages/invite/InviteRegisterForm';
 import {ApiError} from '@/shared/api/httpClient';
 import {getSession} from '@/shared/auth/session';
 import {getHomePath} from '@/shared/config/routes';
@@ -14,6 +14,8 @@ const INVITE_STATUS = {
   INVALID: 'invalid',
   READY: 'ready',
 } as const;
+
+const TITLE_CLASS = 'text-3xl leading-tight font-bold tracking-tight';
 
 type InviteState =
   | {status: typeof INVITE_STATUS.LOADING | typeof INVITE_STATUS.LOAD_ERROR | typeof INVITE_STATUS.INVALID;}
@@ -51,47 +53,54 @@ export const InvitePage = () => {
     setAttempt((current) => current + 1);
   };
 
+  if (!session && invite.status === INVITE_STATUS.READY) {
+    return (
+      <InviteRegisterForm
+        token={token}
+        specialistName={invite.specialistName}
+        onInvalidInvite={() => setInvite({status: INVITE_STATUS.INVALID})}
+      />
+    );
+  }
+
   const renderContent = () => {
     if (session) {
       return (
         <>
-          <p>У вас уже є акаунт</p>
-          <Link to={getHomePath(session.user.role)} className="text-violet-700">
+          <h1 className={TITLE_CLASS}>У вас уже є акаунт</h1>
+          <Link to={getHomePath(session.user.role)} className="py-2.5 text-ink-muted">
             Перейти до кабінету
           </Link>
         </>
       );
     }
 
-    if (invite.status === INVITE_STATUS.READY) {
-      return (
-        <>
-          <p>Вас запрошує {invite.specialistName}</p>
-          <InviteRegisterForm token={token} onInvalidInvite={() => setInvite({status: INVITE_STATUS.INVALID})} />
-        </>
-      );
-    }
-
     if (invite.status === INVITE_STATUS.INVALID) {
-      return <p role="alert">Посилання недійсне або прострочене. Попросіть у спеціаліста нове</p>;
+      return (
+        <div role="alert" className="flex flex-col gap-3">
+          <h1 className={TITLE_CLASS}>Посилання не працює</h1>
+          <p className="text-ink-muted">Воно недійсне або прострочене. Попросіть у спеціаліста нове.</p>
+        </div>
+      );
     }
 
     if (invite.status === INVITE_STATUS.LOAD_ERROR) {
       return (
         <>
-          <p role="alert" className="text-sm text-red-600">Не вдалося завантажити запрошення</p>
+          <p role="alert">Не вдалося завантажити запрошення</p>
           <Button type="button" onClick={handleRetry}>Спробувати ще раз</Button>
         </>
       );
     }
 
-    return <p role="status">Завантаження…</p>;
+    return <p role="status" className="text-ink-muted">Завантаження…</p>;
   };
 
   return (
-    <main className="mx-auto flex min-h-svh max-w-sm flex-col justify-center gap-4 p-4">
-      <h1 className="text-xl font-semibold">Запрошення</h1>
-      {renderContent()}
-    </main>
+    <div className="flex min-h-svh flex-col justify-center bg-linear-to-b from-page via-page-middle via-55% to-page-end px-4 py-7 font-auth text-ink">
+      <div className="glass mx-auto flex w-full max-w-sm flex-col gap-3 rounded-4xl px-5.5 py-7 text-center">
+        {renderContent()}
+      </div>
+    </div>
   );
 };
