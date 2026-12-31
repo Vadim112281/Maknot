@@ -14,6 +14,7 @@ public sealed class GetInviteHandler(AppDbContext db)
 
         var specialistName = await db.Invites
             .Where(i => i.TokenHash == tokenHash && i.UsedAt == null && i.ExpiresAt > now)
+            .Where(i => db.Clients.Any(c => c.Id == i.ClientId && c.UserId == null))
             .Join(db.Users, i => i.SpecialistId, u => u.Id, (_, u) => u.FullName)
             .FirstOrDefaultAsync(cancellationToken);
         if (specialistName is null)

@@ -14,5 +14,9 @@ public sealed class InviteConfiguration : IEntityTypeConfiguration<Invite>
             .WithMany()
             .HasForeignKey(i => i.SpecialistId)
             .OnDelete(DeleteBehavior.Cascade);
+        builder.HasOne<Client>()
+            .WithMany()
+            .HasForeignKey(i => i.ClientId)
+            .OnDelete(DeleteBehavior.Cascade);
     }
 }

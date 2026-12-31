@@ -14,7 +14,7 @@ public sealed class AppointmentConfiguration : IEntityTypeConfiguration<Appointm
             .WithMany()
             .HasForeignKey(a => a.SpecialistId)
             .OnDelete(DeleteBehavior.Cascade);
-        builder.HasOne<User>()
+        builder.HasOne<Client>()
             .WithMany()
             .HasForeignKey(a => a.ClientId)
             .OnDelete(DeleteBehavior.Cascade);

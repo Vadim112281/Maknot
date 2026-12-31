@@ -13,9 +13,9 @@ public sealed class CreateAppointmentHandler(AppDbContext db)
         var startsAt = request.StartsAt.ToUniversalTime();
         var endsAt = request.EndsAt.ToUniversalTime();
 
-        var clientName = await db.Users
-            .Where(u => u.Id == request.ClientId && u.SpecialistId == specialistId)
-            .Select(u => u.FullName)
+        var clientName = await db.Clients
+            .Where(c => c.Id == request.ClientId && c.SpecialistId == specialistId)
+            .Select(c => c.FullName)
             .SingleOrDefaultAsync(cancellationToken);
         if (clientName is null)
         {

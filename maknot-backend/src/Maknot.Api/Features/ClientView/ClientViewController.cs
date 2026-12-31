@@ -4,6 +4,7 @@ using Maknot.Api.Features.Appointments.List;
 using Maknot.Api.Features.ClientView.ListAppointments;
 using Maknot.Api.Features.SpecialistProfile;
 using Maknot.Api.Features.SpecialistProfile.Get;
+using Maknot.Domain.Entities;
 using Maknot.Infrastructure.Identity;
 using Maknot.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Authorization;
@@ -23,13 +24,13 @@ public sealed class ClientViewController(AppDbContext db) : ControllerBase
         [FromServices] GetProfileHandler handler,
         CancellationToken cancellationToken)
     {
-        var specialistId = await FindSpecialistIdAsync(cancellationToken);
-        if (specialistId is null)
+        var client = await FindClientAsync(cancellationToken);
+        if (client is null)
         {
             return Unauthorized();
         }
 
-        var profile = await handler.HandleAsync(specialistId.Value, cancellationToken);
+        var profile = await handler.HandleAsync(client.SpecialistId, cancellationToken);
         if (profile is null)
         {
             return Unauthorized();
@@ -51,23 +52,22 @@ public sealed class ClientViewController(AppDbContext db) : ControllerBase
             return invalid;
         }
 
-        var specialistId = await FindSpecialistIdAsync(cancellationToken);
-        if (specialistId is null)
+        var client = await FindClientAsync(cancellationToken);
+        if (client is null)
         {
             return Unauthorized();
         }
 
-        return Ok(await handler.HandleAsync(specialistId.Value, CurrentUserId(), request, cancellationToken));
+        return Ok(await handler.HandleAsync(client.SpecialistId, client.Id, request, cancellationToken));
     }
 
     // Read from the database, not from the request, so a client can't access another specialist's data.
-    private Task<Guid?> FindSpecialistIdAsync(CancellationToken cancellationToken)
+    private Task<Client?> FindClientAsync(CancellationToken cancellationToken)
     {
-        var clientId = CurrentUserId();
-        return db.Users
-            .Where(u => u.Id == clientId)
-            .Select(u => u.SpecialistId)
-            .FirstOrDefaultAsync(cancellationToken);
+        var userId = CurrentUserId();
+        return db.Clients
+            .AsNoTracking()
+            .SingleOrDefaultAsync(c => c.UserId == userId, cancellationToken);
     }
 
     private Guid CurrentUserId() =>

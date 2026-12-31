@@ -12,6 +12,6 @@ public sealed class RegisterClientRequestValidator : AbstractValidator<RegisterC
         RuleFor(r => r.Email.Trim()).NotEmpty().EmailAddress().MaximumLength(256)
             .OverridePropertyName(nameof(RegisterClientRequest.Email));
         RuleFor(r => r.Password).NotEmpty().MinimumLength(8);
-        RuleFor(r => r.Phone).Matches(@"^(\+380[0-9]{9})?$");
+        RuleFor(r => r.Phone).Matches(@"^(\+380[0-9]{9})?\z");
     }
 }

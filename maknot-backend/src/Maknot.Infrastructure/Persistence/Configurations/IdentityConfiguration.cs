@@ -13,10 +13,6 @@ public sealed class IdentityConfiguration
         builder.HasIndex(u => u.NormalizedEmail).HasDatabaseName("EmailIndex").IsUnique();
         builder.Property(u => u.Description).HasMaxLength(1000);
         builder.Property(u => u.PhoneNumber).HasMaxLength(20);
-        builder.HasOne<User>()
-            .WithMany()
-            .HasForeignKey(u => u.SpecialistId)
-            .OnDelete(DeleteBehavior.Restrict);
     }
 
     public void Configure(EntityTypeBuilder<IdentityRole<Guid>> builder)
