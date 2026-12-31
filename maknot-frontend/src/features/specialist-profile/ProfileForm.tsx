@@ -44,7 +44,7 @@ export const ProfileForm = ({initialProfile, onSaved, onCancel}: ProfileFormProp
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex w-full flex-col gap-4">
+    <form data-no-swipe onSubmit={handleSubmit} className="flex w-full flex-col gap-4">
       <fieldset disabled={isSubmitting} className="contents">
         <TextField
           label="Ім'я та прізвище"

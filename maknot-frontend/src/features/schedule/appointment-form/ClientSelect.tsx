@@ -1,7 +1,8 @@
-import {useEffect, useRef, useState} from 'react';
+import {useQuery} from '@tanstack/react-query';
+import {useRef} from 'react';
 
 import {ChevronIcon} from '@/features/schedule/ChevronIcon';
-import {getClients, type Client} from '@/shared/api/clients';
+import {clientsQuery} from '@/shared/api/clients';
 import {Button} from '@/shared/ui/Button/Button';
 import {FieldGroup} from '@/shared/ui/FieldGroup/FieldGroup';
 
@@ -11,29 +12,10 @@ type ClientSelectProps = {
 };
 
 export const ClientSelect = ({value, onChange}: ClientSelectProps) => {
-  const [clients, setClients] = useState<Client[] | null>(null);
-  const [isLoadFailed, setIsLoadFailed] = useState(false);
-  const [attempt, setAttempt] = useState(0);
+  const {data: clients, isError, refetch} = useQuery(clientsQuery);
   const isPointerUsed = useRef(false);
-
-  useEffect(() => {
-    const controller = new AbortController();
-
-    getClients(controller.signal)
-      .then((result) => {
-        if (!controller.signal.aborted) setClients(result);
-      })
-      .catch(() => {
-        if (!controller.signal.aborted) setIsLoadFailed(true);
-      });
-
-    return () => controller.abort();
-  }, [attempt]);
-
-  const handleRetry = () => {
-    setIsLoadFailed(false);
-    setAttempt((current) => current + 1);
-  };
+  // A failed background refresh keeps the cached list, so it is not an error for the user.
+  const isLoadFailed = isError && !clients;
 
   return (
     <>
@@ -67,7 +49,7 @@ export const ClientSelect = ({value, onChange}: ClientSelectProps) => {
       {isLoadFailed && (
         <div className="flex flex-col gap-2">
           <p role="alert" className="text-sm text-danger-on-dark">Не вдалося завантажити клієнтів</p>
-          <Button type="button" onClick={handleRetry}>Спробувати ще раз</Button>
+          <Button type="button" onClick={() => refetch()}>Спробувати ще раз</Button>
         </div>
       )}
     </>

@@ -18,6 +18,8 @@ export const AccountButton = () => {
     dialog.style.top = `${bottom + 8}px`;
     dialog.style.right = `${document.documentElement.clientWidth - right}px`;
     dialog.showModal();
+    // Otherwise the first button (logout) gets the focus and looks highlighted.
+    dialog.focus();
   };
 
   const handleLogout = () => {
@@ -44,7 +46,7 @@ export const AccountButton = () => {
         ref={dialogRef}
         aria-label="Акаунт"
         onClick={(event) => event.target === event.currentTarget && event.currentTarget.close()}
-        className="glass fixed bottom-auto left-auto m-0 w-64 origin-top-right scale-95 rounded-3xl bg-page-middle/80 text-ink opacity-0 transition-[opacity,scale,display,overlay] transition-discrete duration-120 ease-[cubic-bezier(0.23,1,0.32,1)] open:scale-100 open:opacity-100 open:duration-180 starting:open:scale-95 starting:open:opacity-0 motion-reduce:scale-100!"
+        className="glass fixed bottom-auto left-auto m-0 w-64 origin-top-right scale-95 rounded-3xl bg-page-middle/80 text-ink opacity-0 transition-[opacity,scale,display,overlay] transition-discrete duration-120 ease-[cubic-bezier(0.23,1,0.32,1)] open:scale-100 open:opacity-100 open:duration-180 outline-none starting:open:scale-95 starting:open:opacity-0 motion-reduce:scale-100!"
       >
         <div className="divide-y divide-white/12">
           <div className="px-4 py-3.5 wrap-anywhere">

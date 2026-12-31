@@ -13,6 +13,7 @@ export const SpecialistWeekSchedule = ({selectedDay, onSelectDay, onCreate, onEd
   <WeekSchedule
     selectedDay={selectedDay}
     onSelectDay={onSelectDay}
+    queryKey="appointments"
     loadAppointments={getAppointments}
     onHourClick={onCreate}
     renderBlock={(appointment) => {
