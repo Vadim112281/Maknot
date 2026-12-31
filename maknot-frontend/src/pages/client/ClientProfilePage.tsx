@@ -1,35 +1,16 @@
-import {useEffect, useState} from 'react';
+import {useQuery} from '@tanstack/react-query';
 
 import {AccountButton} from '@/features/auth/AccountButton';
 import {NextAppointmentStatus} from '@/features/schedule/next-appointment/NextAppointmentStatus';
 import {getAppointmentLabels} from '@/features/schedule/scheduleService';
 import {useNextAppointment} from '@/features/schedule/next-appointment/useNextAppointment';
 import {SpecialistCard} from '@/features/specialist-profile/SpecialistCard';
-import {getClientSpecialist, type Profile} from '@/features/specialist-profile/api';
+import {getClientSpecialist} from '@/features/specialist-profile/api';
 import {Button} from '@/shared/ui/Button/Button';
 
 export const ClientProfilePage = () => {
-  const [profile, setProfile] = useState<Profile | null>(null);
-  const [hasError, setHasError] = useState(false);
-  const [attempt, setAttempt] = useState(0);
+  const {data: profile, isPending, refetch} = useQuery({queryKey: ['specialist'], queryFn: ({signal}) => getClientSpecialist(signal)});
   const next = useNextAppointment();
-
-  useEffect(() => {
-    const controller = new AbortController();
-
-    getClientSpecialist(controller.signal)
-      .then(setProfile)
-      .catch(() => {
-        if (!controller.signal.aborted) setHasError(true);
-      });
-
-    return () => controller.abort();
-  }, [attempt]);
-
-  const handleRetry = () => {
-    setHasError(false);
-    setAttempt((current) => current + 1);
-  };
 
   const renderContent = () => {
     if (profile) {
@@ -50,11 +31,11 @@ export const ClientProfilePage = () => {
       );
     }
 
-    if (hasError) {
+    if (!isPending) {
       return (
         <>
           <p role="alert" className="text-sm text-danger-on-dark">Не вдалося завантажити профіль</p>
-          <Button type="button" onClick={handleRetry}>Спробувати ще раз</Button>
+          <Button type="button" onClick={() => refetch()}>Спробувати ще раз</Button>
         </>
       );
     }

@@ -1,4 +1,5 @@
-import {useEffect, useState, type ReactNode} from 'react';
+import {useQuery} from '@tanstack/react-query';
+import type {ReactNode} from 'react';
 
 import {ChevronIcon} from '@/features/schedule/ChevronIcon';
 import {addDays, getWeekStart} from '@/features/schedule/scheduleService';
@@ -7,57 +8,26 @@ import {WeekStrip} from '@/features/schedule/week/WeekStrip';
 import {Button} from '@/shared/ui/Button/Button';
 import {RoundButton} from '@/shared/ui/RoundButton/RoundButton';
 
-const LOAD_STATUS = {
-  LOADING: 'loading',
-  SUCCESS: 'success',
-  ERROR: 'error',
-} as const;
-
-type LoadStatus = (typeof LOAD_STATUS)[keyof typeof LOAD_STATUS];
-
 type WeekScheduleProps<T extends TimeSlot> = {
   selectedDay: Date;
   onSelectDay: (day: Date) => void;
-  // Pass a module-level function: a new reference refetches the week.
+  // Cache name of these appointments; the week start is added to it.
+  queryKey: string;
   loadAppointments: (from: Date, to: Date, signal: AbortSignal) => Promise<T[]>;
   renderBlock: (appointment: T) => ReactNode;
   onHourClick?: (start: Date) => void;
 };
 
-export const WeekSchedule = <T extends TimeSlot>({selectedDay, onSelectDay, loadAppointments, renderBlock, onHourClick}: WeekScheduleProps<T>) => {
-  const [appointments, setAppointments] = useState<T[]>([]);
-  const [status, setStatus] = useState<LoadStatus>(LOAD_STATUS.LOADING);
-  const [attempt, setAttempt] = useState(0);
-
+export const WeekSchedule = <T extends TimeSlot>({selectedDay, onSelectDay, queryKey, loadAppointments, renderBlock, onHourClick}: WeekScheduleProps<T>) => {
   const weekStart = getWeekStart(selectedDay);
-  const weekStartTime = weekStart.getTime();
 
-  useEffect(() => {
-    const controller = new AbortController();
-    const from = new Date(weekStartTime);
+  const {data, isPending, refetch} = useQuery({
+    queryKey: [queryKey, weekStart.getTime()],
+    queryFn: ({signal}) => loadAppointments(weekStart, addDays(weekStart, 7), signal),
+  });
+  const appointments = data ?? [];
 
-    loadAppointments(from, addDays(from, 7), controller.signal)
-      .then((result) => {
-        if (controller.signal.aborted) return;
-        setAppointments(result);
-        setStatus(LOAD_STATUS.SUCCESS);
-      })
-      .catch(() => {
-        if (!controller.signal.aborted) setStatus(LOAD_STATUS.ERROR);
-      });
-
-    return () => controller.abort();
-  }, [weekStartTime, attempt, loadAppointments]);
-
-  const showWeek = (direction: -1 | 1) => {
-    setStatus(LOAD_STATUS.LOADING);
-    onSelectDay(addDays(selectedDay, direction * 7));
-  };
-
-  const handleRetry = () => {
-    setStatus(LOAD_STATUS.LOADING);
-    setAttempt((value) => value + 1);
-  };
+  const showWeek = (direction: -1 | 1) => onSelectDay(addDays(selectedDay, direction * 7));
 
   // Dates that have appointments: they get a dot in the day strip.
   const busyDays = new Set(appointments.map(({startsAt}) => new Date(startsAt).toDateString()));
@@ -83,16 +53,16 @@ export const WeekSchedule = <T extends TimeSlot>({selectedDay, onSelectDay, load
 
       <WeekStrip selectedDay={selectedDay} busyDays={busyDays} onSelectDay={onSelectDay} />
 
-      {status === LOAD_STATUS.LOADING && <p role="status">Завантаження…</p>}
+      {isPending && <p role="status">Завантаження…</p>}
 
-      {status === LOAD_STATUS.ERROR && (
+      {!isPending && !data && (
         <div className="flex flex-col gap-4">
           <p role="alert" className="text-sm text-danger-on-dark">Не вдалося завантажити розклад</p>
-          <Button type="button" onClick={handleRetry}>Спробувати ще раз</Button>
+          <Button type="button" onClick={() => refetch()}>Спробувати ще раз</Button>
         </div>
       )}
 
-      {status === LOAD_STATUS.SUCCESS && (
+      {data && (
         <DayTimeline selectedDay={selectedDay} appointments={appointments} renderBlock={renderBlock} onHourClick={onHourClick} />
       )}
     </div>

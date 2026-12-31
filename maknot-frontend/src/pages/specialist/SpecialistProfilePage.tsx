@@ -1,33 +1,16 @@
-import {useEffect, useState} from 'react'
+import {useQuery, useQueryClient} from '@tanstack/react-query'
+import {useState} from 'react'
 
 import {AccountButton} from '@/features/auth/AccountButton'
-import {getProfile, type Profile} from '@/features/specialist-profile/api'
+import {getProfile} from '@/features/specialist-profile/api'
 import {ProfileForm} from '@/features/specialist-profile/ProfileForm'
 import {SpecialistCard} from '@/features/specialist-profile/SpecialistCard'
 import {Button} from '@/shared/ui/Button/Button'
 
 export const SpecialistProfilePage = () => {
-  const [profile, setProfile] = useState<Profile | null>(null)
-  const [hasError, setHasError] = useState(false)
-  const [attempt, setAttempt] = useState(0)
+  const queryClient = useQueryClient()
+  const {data: profile, isPending, refetch} = useQuery({queryKey: ['profile'], queryFn: ({signal}) => getProfile(signal)})
   const [isEditing, setIsEditing] = useState(false)
-
-  useEffect(() => {
-    const controller = new AbortController()
-
-    getProfile(controller.signal)
-      .then(setProfile)
-      .catch(() => {
-        if (!controller.signal.aborted) setHasError(true)
-      })
-
-    return () => controller.abort()
-  }, [attempt])
-
-  const handleRetry = () => {
-    setHasError(false)
-    setAttempt((current) => current + 1)
-  }
 
   const renderContent = () => {
     if (profile) {
@@ -37,7 +20,7 @@ export const SpecialistProfilePage = () => {
             <ProfileForm
               initialProfile={profile}
               onSaved={(saved) => {
-                setProfile(saved)
+                queryClient.setQueryData(['profile'], saved)
                 setIsEditing(false)
               }}
               onCancel={() => setIsEditing(false)}
@@ -55,11 +38,11 @@ export const SpecialistProfilePage = () => {
       )
     }
 
-    if (hasError) {
+    if (!isPending) {
       return (
         <>
           <p role="alert" className="text-sm text-danger-on-dark">Не вдалося завантажити профіль</p>
-          <Button type="button" onClick={handleRetry}>Спробувати ще раз</Button>
+          <Button type="button" onClick={() => refetch()}>Спробувати ще раз</Button>
         </>
       )
     }

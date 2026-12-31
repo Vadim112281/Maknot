@@ -29,8 +29,18 @@ type RequestOptions = {
   auth?: boolean
 }
 
-export const withSessionLock = <T>(task: () => Promise<T>) =>
-  navigator.locks.request('maknot.session', task)
+let sessionQueue: Promise<unknown> = Promise.resolve()
+
+// Browsers have no navigator.locks over plain http (a phone opening the dev server by IP):
+// tasks then run one by one within this tab only.
+export const withSessionLock = <T>(task: () => Promise<T>): Promise<T> => {
+  if (navigator.locks) return navigator.locks.request('maknot.session', task)
+
+  const result = sessionQueue.then(task)
+  // A failed task must not block the next ones.
+  sessionQueue = result.catch(() => {})
+  return result
+}
 
 // A used refresh token is rejected, so only one tab may refresh at a time.
 const refreshSession = (rejectedToken: string) =>

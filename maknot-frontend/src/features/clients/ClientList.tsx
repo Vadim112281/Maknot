@@ -1,50 +1,19 @@
-import {useEffect, useState} from 'react';
+import {useQuery} from '@tanstack/react-query';
 
-import {getClients, type Client} from '@/shared/api/clients';
+import {clientsQuery} from '@/shared/api/clients';
 import {Avatar} from '@/shared/ui/Avatar/Avatar';
 import {Button} from '@/shared/ui/Button/Button';
 
-const LOAD_STATUS = {
-  LOADING: 'loading',
-  SUCCESS: 'success',
-  ERROR: 'error',
-} as const;
-
-type LoadStatus = (typeof LOAD_STATUS)[keyof typeof LOAD_STATUS];
-
 export const ClientList = () => {
-  const [clients, setClients] = useState<Client[]>([]);
-  const [status, setStatus] = useState<LoadStatus>(LOAD_STATUS.LOADING);
-  const [attempt, setAttempt] = useState(0);
+  const {data: clients, isPending, refetch} = useQuery(clientsQuery);
 
-  useEffect(() => {
-    const controller = new AbortController();
+  if (isPending) return <p role="status" className="text-ink-muted">Завантаження…</p>;
 
-    getClients(controller.signal)
-      .then((result) => {
-        if (controller.signal.aborted) return;
-        setClients(result);
-        setStatus(LOAD_STATUS.SUCCESS);
-      })
-      .catch(() => {
-        if (!controller.signal.aborted) setStatus(LOAD_STATUS.ERROR);
-      });
-
-    return () => controller.abort();
-  }, [attempt]);
-
-  const handleRetry = () => {
-    setStatus(LOAD_STATUS.LOADING);
-    setAttempt((value) => value + 1);
-  };
-
-  if (status === LOAD_STATUS.LOADING) return <p role="status" className="text-ink-muted">Завантаження…</p>;
-
-  if (status === LOAD_STATUS.ERROR) {
+  if (!clients) {
     return (
       <div className="flex flex-col gap-3">
         <p role="alert" className="text-sm text-danger-on-dark">Не вдалося завантажити клієнтів</p>
-        <Button type="button" onClick={handleRetry}>Спробувати ще раз</Button>
+        <Button type="button" onClick={() => refetch()}>Спробувати ще раз</Button>
       </div>
     );
   }

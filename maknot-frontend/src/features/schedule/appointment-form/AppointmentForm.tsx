@@ -72,7 +72,7 @@ export const AppointmentForm = ({slot, onSaved, onBack}: AppointmentFormProps) =
   };
 
   return (
-    <form onSubmit={handleSubmit} className="flex min-h-full w-full flex-col gap-5">
+    <form data-no-swipe onSubmit={handleSubmit} className="flex min-h-full w-full flex-col gap-5">
       <div className="flex items-center gap-3">
         <RoundButton aria-label="Назад" disabled={isBusy} onClick={onBack}>
           <ChevronIcon />

@@ -36,3 +36,19 @@ html {
 @utility no-scrollbar {
   scrollbar-width: none;
 }
+
+/* Forms must not be swiped away. Only the active tab counts, so a form left open elsewhere does not lock. */
+@utility swipe-lock {
+  &:has(> :not([inert]) [data-no-swipe]) {
+    overflow-x: hidden;
+  }
+}
+
+/* iPhone: keep clear of the home indicator and, in landscape, of the notch. */
+@utility mb-safe {
+  margin-bottom: max(0.75rem, calc(env(safe-area-inset-bottom) - 0.5rem));
+}
+
+@utility safe-top-sides {
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+}

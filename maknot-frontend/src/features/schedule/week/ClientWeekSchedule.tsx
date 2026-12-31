@@ -11,6 +11,7 @@ export const ClientWeekSchedule = ({selectedDay, onSelectDay}: ClientWeekSchedul
   <WeekSchedule
     selectedDay={selectedDay}
     onSelectDay={onSelectDay}
+    queryKey="client-appointments"
     loadAppointments={getClientAppointments}
     renderBlock={({startsAt, endsAt, isMine}) => (
       <div
