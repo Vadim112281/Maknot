@@ -15,8 +15,8 @@ public sealed class ListAppointmentsHandler(AppDbContext db)
             .AsNoTracking()
             .Where(a => a.SpecialistId == specialistId && a.StartsAt >= from && a.StartsAt < to)
             .OrderBy(a => a.StartsAt)
-            .Join(db.Users, a => a.ClientId, u => u.Id,
-                (a, u) => new AppointmentResponse(a.Id, a.ClientId, u.FullName, a.StartsAt, a.EndsAt))
+            .Join(db.Clients, a => a.ClientId, c => c.Id,
+                (a, c) => new AppointmentResponse(a.Id, a.ClientId, c.FullName, a.StartsAt, a.EndsAt))
             .ToListAsync(cancellationToken);
     }
 }

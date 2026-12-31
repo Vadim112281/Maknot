@@ -10,6 +10,6 @@ public sealed class UpdateProfileRequestValidator : AbstractValidator<UpdateProf
     {
         RuleFor(r => r.FullName).NotEmpty().MaximumLength(100);
         RuleFor(r => r.Description).MaximumLength(1000);
-        RuleFor(r => r.Phone).Matches(@"^(\+380[0-9]{9})?$");
+        RuleFor(r => r.Phone).Matches(@"^(\+380[0-9]{9})?\z");
     }
 }

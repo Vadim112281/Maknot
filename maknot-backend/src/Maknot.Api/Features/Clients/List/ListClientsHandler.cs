@@ -12,10 +12,14 @@ public sealed class ListClientsHandler(AppDbContext db)
 
     public async Task<IReadOnlyList<ClientResponse>> HandleAsync(Guid specialistId, CancellationToken cancellationToken)
     {
-        var clients = await db.Users
+        var clients = await db.Clients
             .AsNoTracking()
-            .Where(u => u.SpecialistId == specialistId)
-            .Select(u => new ClientResponse(u.Id, u.FullName, u.PhoneNumber, u.Email!))
+            .Where(c => c.SpecialistId == specialistId)
+            .Select(c => new ClientResponse(
+                c.Id,
+                c.FullName,
+                c.Phone,
+                db.Users.Where(u => u.Id == c.UserId).Select(u => u.Email).FirstOrDefault()))
             .ToListAsync(cancellationToken);
 
         return clients

@@ -25,22 +25,30 @@ public sealed class RegisterClientHandler(AppDbContext db, AccountCreator accoun
             return InviteErrors.NotFound;
         }
 
-        var specialistId = await db.Invites
+        var clientId = await db.Invites
             .Where(i => i.TokenHash == tokenHash)
-            .Select(i => i.SpecialistId)
+            .Select(i => i.ClientId)
             .SingleAsync(cancellationToken);
 
         var user = new User
         {
             FullName = request.FullName,
             Email = request.Email,
-            PhoneNumber = request.Phone,
-            SpecialistId = specialistId
+            PhoneNumber = request.Phone
         };
         var account = await accountCreator.CreateAsync(user, request.Password, RoleNames.Client);
         if (account.Error is not null)
         {
             return account.Error;
+        }
+
+        // Another invite for the same client may have been used; returning rolls the account back.
+        var linked = await db.Clients
+            .Where(c => c.Id == clientId && c.UserId == null)
+            .ExecuteUpdateAsync(s => s.SetProperty(c => c.UserId, account.Value!.Id), cancellationToken);
+        if (linked == 0)
+        {
+            return InviteErrors.NotFound;
         }
 
         var response = await tokenIssuer.IssueAsync(account.Value!, cancellationToken);
