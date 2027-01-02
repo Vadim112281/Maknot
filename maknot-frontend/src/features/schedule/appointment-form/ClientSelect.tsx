@@ -1,8 +1,8 @@
 import {useQuery} from '@tanstack/react-query';
 import {useRef} from 'react';
 
-import {ChevronIcon} from '@/features/schedule/ChevronIcon';
-import {clientsQuery} from '@/shared/api/clients';
+import {ChevronIcon} from '@/shared/ui/ChevronIcon/ChevronIcon';
+import {clientsQuery} from '@/shared/api/specialistClients';
 import {Button} from '@/shared/ui/Button/Button';
 import {FieldGroup} from '@/shared/ui/FieldGroup/FieldGroup';
 
@@ -45,7 +45,7 @@ export const ClientSelect = ({value, onChange}: ClientSelectProps) => {
           </span>
         </label>
       </FieldGroup>
-      {clients?.length === 0 && <p className="text-sm">Клієнтів ще немає. Створіть інвайт на сторінці «Клієнти»</p>}
+      {clients?.length === 0 && <p className="text-sm">Клієнтів ще немає. Додайте клієнта на сторінці «Клієнти»</p>}
       {isLoadFailed && (
         <div className="flex flex-col gap-2">
           <p role="alert" className="text-sm text-danger-on-dark">Не вдалося завантажити клієнтів</p>

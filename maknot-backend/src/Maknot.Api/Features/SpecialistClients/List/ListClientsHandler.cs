@@ -2,7 +2,7 @@ using System.Globalization;
 using Maknot.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 
-namespace Maknot.Api.Features.Clients.List;
+namespace Maknot.Api.Features.SpecialistClients.List;
 
 public sealed class ListClientsHandler(AppDbContext db)
 {

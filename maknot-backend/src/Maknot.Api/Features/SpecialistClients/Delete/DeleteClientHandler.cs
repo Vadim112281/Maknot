@@ -2,7 +2,7 @@ using Maknot.Api.Common;
 using Maknot.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 
-namespace Maknot.Api.Features.Clients.Delete;
+namespace Maknot.Api.Features.SpecialistClients.Delete;
 
 public sealed class DeleteClientHandler(AppDbContext db)
 {
