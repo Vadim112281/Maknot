@@ -1,7 +1,7 @@
 using Maknot.Domain.Entities;
 using Maknot.Infrastructure.Persistence;
 
-namespace Maknot.Api.Features.Clients.Create;
+namespace Maknot.Api.Features.SpecialistClients.Create;
 
 public sealed class CreateClientHandler(AppDbContext db)
 {

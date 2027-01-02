@@ -1,6 +1,6 @@
 using Maknot.Api.Common;
 
-namespace Maknot.Api.Features.Clients;
+namespace Maknot.Api.Features.SpecialistClients;
 
 public static class ClientErrors
 {

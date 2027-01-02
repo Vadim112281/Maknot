@@ -1,3 +1,3 @@
-namespace Maknot.Api.Features.Clients.CreateInvite;
+namespace Maknot.Api.Features.SpecialistClients.CreateInvite;
 
 public sealed record CreateInviteResponse(string Token, DateTimeOffset ExpiresAt);

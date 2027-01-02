@@ -1,7 +1,7 @@
 import {useQuery} from '@tanstack/react-query';
 import type {ReactNode} from 'react';
 
-import {ChevronIcon} from '@/features/schedule/ChevronIcon';
+import {ChevronIcon} from '@/shared/ui/ChevronIcon/ChevronIcon';
 import {addDays, getWeekStart} from '@/features/schedule/scheduleService';
 import {DayTimeline, type TimeSlot} from '@/features/schedule/week/DayTimeline';
 import {WeekStrip} from '@/features/schedule/week/WeekStrip';

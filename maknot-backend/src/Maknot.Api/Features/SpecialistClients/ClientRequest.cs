@@ -1,6 +1,6 @@
 using FluentValidation;
 
-namespace Maknot.Api.Features.Clients;
+namespace Maknot.Api.Features.SpecialistClients;
 
 public sealed record ClientRequest(string FullName, string? Phone);
 

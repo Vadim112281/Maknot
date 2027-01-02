@@ -2,7 +2,7 @@ using Maknot.Api.Common;
 using Maknot.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 
-namespace Maknot.Api.Features.Clients.Update;
+namespace Maknot.Api.Features.SpecialistClients.Update;
 
 public sealed class UpdateClientHandler(AppDbContext db)
 {

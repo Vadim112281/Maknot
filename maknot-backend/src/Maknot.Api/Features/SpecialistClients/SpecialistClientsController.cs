@@ -1,16 +1,16 @@
 using FluentValidation;
 using Maknot.Api.Common;
-using Maknot.Api.Features.Clients.Create;
-using Maknot.Api.Features.Clients.CreateInvite;
-using Maknot.Api.Features.Clients.Delete;
-using Maknot.Api.Features.Clients.List;
-using Maknot.Api.Features.Clients.Update;
+using Maknot.Api.Features.SpecialistClients.Create;
+using Maknot.Api.Features.SpecialistClients.CreateInvite;
+using Maknot.Api.Features.SpecialistClients.Delete;
+using Maknot.Api.Features.SpecialistClients.List;
+using Maknot.Api.Features.SpecialistClients.Update;
 using Maknot.Infrastructure.Identity;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.IdentityModel.JsonWebTokens;
 
-namespace Maknot.Api.Features.Clients;
+namespace Maknot.Api.Features.SpecialistClients;
 
 [ApiController]
 [Route("api/v1/specialist/clients")]

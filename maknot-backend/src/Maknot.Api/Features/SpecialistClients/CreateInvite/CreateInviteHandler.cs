@@ -6,7 +6,7 @@ using Maknot.Domain.Entities;
 using Maknot.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 
-namespace Maknot.Api.Features.Clients.CreateInvite;
+namespace Maknot.Api.Features.SpecialistClients.CreateInvite;
 
 public sealed class CreateInviteHandler(AppDbContext db)
 {

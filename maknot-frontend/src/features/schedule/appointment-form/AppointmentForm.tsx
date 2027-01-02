@@ -1,6 +1,6 @@
 import {useState, type ComponentProps, type SubmitEvent} from 'react';
 
-import {ChevronIcon} from '@/features/schedule/ChevronIcon';
+import {ChevronIcon} from '@/shared/ui/ChevronIcon/ChevronIcon';
 import {createAppointment, toOffsetIso, updateAppointment, type Appointment} from '@/features/schedule/api';
 import {getErrorMessage} from '@/features/schedule/appointmentErrors';
 import {ClientSelect} from '@/features/schedule/appointment-form/ClientSelect';
